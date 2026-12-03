@@ -31,7 +31,7 @@ window.ETICHETTE = {
 };
 
 /* NOMI NUOVI: a sinistra il nick fisso (resta nei dati), a destra quello mostrato. */
-window.NICK_NUOVI = { 2: { "BatSciscio1": "ayrtonshish (ex Bat\u200BSciscio1)" } };
+window.NICK_NUOVI = { 2: { "BatSciscio1": "ayrtonshish" } };
 
 (function () {
   var s = Number(new URLSearchParams(location.search).get("s")) || window.STAGIONE_CORRENTE;

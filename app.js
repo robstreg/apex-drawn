@@ -678,7 +678,7 @@ pages.albo = function () {
   const hofT = sr.length ? '<h2 class="h2 sec">Scuderie di tutti i tempi</h2><div class="tw hof"><table><thead><tr><th>Scuderia</th><th>Titoli</th><th>Stagioni</th><th>Vittorie</th><th>Podi</th><th>Pole</th><th>Giri veloci</th><th>Punti</th></tr></thead><tbody>' +
     sr.map(c => '<tr><td><span class="who">' + esc(c.nome) + '</span></td><td>' + c.tit + '</td><td>' + c.st + '</td><td>' + c.w + '</td><td>' + c.po + '</td><td>' + c.pole + '</td><td>' + c.fl + '</td><td>' + c.pt + '</td></tr>').join('') +
     '</tbody></table></div>' : '';
- return head("Albo d'oro", 'I campioni di ogni stagione e i numeri di tutti i tempi.') + '<div class="albo">' + cards + '</div>' + hof;
+ return head("Albo d'oro", 'I campioni di ogni stagione e i numeri di tutti i tempi.') + '<div class="albo">' + cards + '</div>' + hof + hofT;
 };
 function team2(data, id) { const t = (data.squadre || []).find(x => x.id === id); return t ? t.nome : id; }
  

@@ -46,7 +46,18 @@ window.NICK_NUOVI = { 2: { "BatSciscio1": "ayrtonshish" } };
     if (p && (p.nodeName === "SCRIPT" || p.nodeName === "TEXTAREA")) return;
     if (p && p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.textContent);
     var v = cambia(n.nodeValue);
-    if (v !== n.nodeValue) n.nodeValue = v;
+    if (v === n.nodeValue) return;     
+    n.nodeValue = v;    
+   if (!p || p.namespaceURI !== "http://www.w3.org/1999/xhtml" || p.nodeName === "OPTION" || p.nodeName === "TITLE") return;    
+   for (var k in mappa) {      
+      var i = v.indexOf(mappa[k]);      
+      if (i < 0) continue;   
+      var resto = n.splitText(i + mappa[k].length);    
+      var ex = document.createElement("span");    
+      ex.textContent = " ex " + k.slice(0, 1) + "\u200B" + k.slice(1);  
+      ex.style.cssText = "font-size:max(11px,.55em);color:#8e97aa;font-weight:500;font-style:normal;text-transform:none;white-space:nowrap";     
+      p.insertBefore(ex, resto);   
+      break;     }
   }
   function scorri(n) {
     if (n.nodeType === 3) return testo(n);

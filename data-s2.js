@@ -20,17 +20,34 @@ window.APEX_S2 = {
     posti: 20
   },
 
-  gare: 10,
+  gare: 6,
   giriProve: 3,
-  giriGara: 5,
+  giriGara: 7,
   punti: [12, 9, 7, 5, 4, 3, 2, 1],
-  validi: 8,
+  validi: 6,
 
   /* Squadre: { id: "sigla-breve", nome: "Nome", sigla: "NN", colore: "#rrggbb", logo: "s2/logos/nome.png" } */
-  squadre: [],
+  squadre: [
+    { id: "nj",     nome: "NJ Racing",            sigla: "NJ", colore: "#2f7bff", logo: "logos/nj-racing.png" },
+    { id: "mdr",    nome: "Moka Drink Racing",    sigla: "MR", colore: "#ffc61a", logo: "logos/royal-lion.png" },
+    { id: "tba1",    nome: "tba1",                sigla: "T1", colore: "#ff3d3d", logo: "logos/raptor-racing.png" },
+    { id: "tba2",    nome: "tba2",                sigla: "T2", colore: "#25c46a", logo: "logos/italia-eagle.png" },
+    { id: "tba3",    nome: "tba3",                sigla: "T3", colore: "##c4257f", logo: "logos/italia-eagle.png" }
+  ],
 
   /* Piloti: { nick: "Nickname", squadra: "id-della-squadra" } */
-  piloti: [],
+  piloti: [ 
+    { nick: "Nihholo",       squadra: "nj" },
+    { nick: "Jarjtodt81",    squadra: "nj" },
+    { nick: "Risorto",       squadra: "tba2" },
+    { nick: "Giusmacher22",   squadra: "tba1" },
+    { nick: "RobstregMN",    squadra: "mdr" },
+    { nick: "BatSciscio1",   squadra: "tba3" },
+    { nick: "SaettaMcFabri", squadra: "tba1" },
+    { nick: "Patabomber",    squadra: "tba2" },
+     { nick: "Franmura",    squadra: "mdr" },
+     { nick: "Immenso",    squadra: "tba3" }
+          ],
 
   calendario: [
     { n: 1,  nome: "GP 1",  circuito: "", data: "" },
@@ -39,10 +56,6 @@ window.APEX_S2 = {
     { n: 4,  nome: "GP 4",  circuito: "", data: "" },
     { n: 5,  nome: "GP 5",  circuito: "", data: "" },
     { n: 6,  nome: "GP 6",  circuito: "", data: "" },
-    { n: 7,  nome: "GP 7",  circuito: "", data: "" },
-    { n: 8,  nome: "GP 8",  circuito: "", data: "" },
-    { n: 9,  nome: "GP 9",  circuito: "", data: "" },
-    { n: 10, nome: "GP 10", circuito: "", data: "" }
   ],
 
   qualifiche: { circuito: "", data: "", nota: "", risultati: [] },
@@ -55,8 +68,8 @@ window.APEX_S2 = {
 
   regolamento: [
     { titolo: "Formato", righe: [
-      "Il campionato si corre su 10 Gran Premi.",
-      "Ogni GP ha 3 giri di prove libere e 5 giri di gara."
+      "Il campionato si corre su 6 Gran Premi.",
+      "Ogni GP ha 3 giri di prove libere e 7 giri di gara. DRS (1.5sec e usura gomme attive)"
     ]},
     { titolo: "Griglia di partenza", righe: [
       "La griglia è inversa rispetto all'ordine di arrivo del GP precedente: chi arriva ultimo parte in pole.",

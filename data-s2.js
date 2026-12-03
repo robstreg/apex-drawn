@@ -31,7 +31,7 @@ window.APEX_S2 = {
     { id: "nj",     nome: "NJ Racing",            sigla: "NJ", colore: "#2f7bff", logo: "logos/nj-racing.png" },
     { id: "mdr",    nome: "Moka Drink Racing",    sigla: "MR", colore: "#ffc61a", logo: "s2/logos/mokadrink-racing.png" },
     { id: "bt",    nome: "Battle Titans",         sigla: "BT", colore: "#ff3d3d", logo: "" },
-    { id: "tba2",    nome: "tba2",                sigla: "T2", colore: "#25c46a", logo: "" },
+    { id: "eagle",  nome: "Italia Eagle",        sigla: "IE", colore: "#25c46a", logo: "logos/italia-eagle.png" },
     { id: "tba3",    nome: "tba3",                sigla: "T3", colore: "#c4257f", logo: "" }
   ],
 
@@ -43,8 +43,8 @@ window.APEX_S2 = {
     { nick: "Giusmacher22",   squadra: "da assegnare" },
     { nick: "RobstregMN",    squadra: "mdr" },
     { nick: "BatSciscio1",   squadra: "bt" },
-    { nick: "SaettaMcFabri", squadra: "da assegnare" },
-    { nick: "Patabomber",    squadra: "da assegnare" },
+    { nick: "SaettaMcFabri", squadra: "eagle" },
+    { nick: "Patabomber",    squadra: "eagle" },
      { nick: "Franmura",    squadra: "mdr" },
      { nick: "Titanos",    squadra: "bt" }
           ],

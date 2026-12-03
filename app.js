@@ -668,7 +668,17 @@ pages.albo = function () {
   const hof = rows.length ? '<h2 class="h2 sec">Classifica di tutti i tempi</h2><div class="tw hof"><table><thead><tr><th>Pilota</th><th>Titoli piloti</th><th>Titoli squadra</th><th>Stagioni</th><th>GP</th><th>Vittorie</th><th>Podi</th><th>Pole</th><th>Giri veloci</th><th class="tot">Punti</th></tr></thead><tbody>' +
     rows.map(c => '<tr><td><span class="who">' + esc(c.nick) + '</span></td><td>' + c.tit + '</td><td>' + c.titT + '</td><td>' + c.st + '</td><td>' + c.gp + '</td><td>' + c.w + '</td><td>' + c.p + '</td><td>' + c.po + '</td><td>' + c.fl + '</td><td class="tot">' + c.pt + '</td></tr>').join('') +
     '</tbody></table></div><p class="note">I titoli si assegnano a stagione conclusa. Un titolo squadra vale per entrambi i piloti della squadra campione. Punti: somma dei punti validi di ogni stagione.</p>' : '';
-  return head("Albo d'oro", 'I campioni di ogni stagione e i numeri di tutti i tempi.') + '<div class="albo">' + cards + '</div>' + hof;
+    /* classifica di tutti i tempi delle scuderie, per nome */
+  const sc = {};
+  all.forEach(x => { if (x.empty || !x.R.played) return;
+    x.R.teams.forEach((t, i) => { const c = sc[t.def.nome] = sc[t.def.nome] || { nome: t.def.nome, tit: 0, st: 0, w: 0, po: 0, pole: 0, fl: 0, pt: 0 };
+      c.st++; c.pt += t.total; if (x.done && i === 0) c.tit++;
+      t.mine.forEach(d => { c.w += d.wins; c.po += d.podiums; c.pole += d.poles; c.fl += d.fls; }); }); });
+  const sr = Object.values(sc).sort((a, b) => b.tit - a.tit || b.pt - a.pt || b.w - a.w);
+  const hofT = sr.length ? '<h2 class="h2 sec">Scuderie di tutti i tempi</h2><div class="tw hof"><table><thead><tr><th>Scuderia</th><th>Titoli</th><th>Stagioni</th><th>Vittorie</th><th>Podi</th><th>Pole</th><th>Giri veloci</th><th>Punti</th></tr></thead><tbody>' +
+    sr.map(c => '<tr><td><span class="who">' + esc(c.nome) + '</span></td><td>' + c.tit + '</td><td>' + c.st + '</td><td>' + c.w + '</td><td>' + c.po + '</td><td>' + c.pole + '</td><td>' + c.fl + '</td><td>' + c.pt + '</td></tr>').join('') +
+    '</tbody></table></div>' : '';
+ return head("Albo d'oro", 'I campioni di ogni stagione e i numeri di tutti i tempi.') + '<div class="albo">' + cards + '</div>' + hof;
 };
 function team2(data, id) { const t = (data.squadre || []).find(x => x.id === id); return t ? t.nome : id; }
  

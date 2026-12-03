@@ -16,7 +16,7 @@ window.STAGIONI = [
 
 /* La stagione che si apre quando qualcuno entra nel sito (numero).
    Quando parte la Stagione 2, cambia 1 in 2. */
-window.STAGIONE_CORRENTE = 1;
+window.STAGIONE_CORRENTE = 2;
 
 /* Nomi personalizzati di menu e titoli. A sinistra il nome originale (tutto minuscolo),
    a destra quello che vuoi tu. Togli le // davanti alle righe che vuoi usare.

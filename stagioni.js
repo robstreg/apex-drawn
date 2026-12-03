@@ -29,3 +29,41 @@ window.ETICHETTE = {
   "statistics": "Statistiche",
   "calendar": "Calendario",
 };
+
+/* NOMI NUOVI: a sinistra il nick fisso (resta nei dati), a destra quello mostrato. */
+window.NICK_NUOVI = { 2: { "BatSciscio1": "ayrtonshish" } };
+
+(function () {
+  var s = Number(new URLSearchParams(location.search).get("s")) || window.STAGIONE_CORRENTE;
+  var mappa = window.NICK_NUOVI[s];
+  if (!mappa) return;
+  function cambia(t) {
+    for (var k in mappa) t = t.split(k).join(mappa[k]);
+    return t;
+  }
+  function testo(n) {
+    var p = n.parentNode;
+    if (p && (p.nodeName === "SCRIPT" || p.nodeName === "TEXTAREA")) return;
+    if (p && p.nodeName === "OPTION" && !p.hasAttribute("value")) p.setAttribute("value", p.textContent);
+    var v = cambia(n.nodeValue);
+    if (v !== n.nodeValue) n.nodeValue = v;
+  }
+  function scorri(n) {
+    if (n.nodeType === 3) return testo(n);
+    var w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), x, lista = [];
+    while ((x = w.nextNode())) lista.push(x);
+    lista.forEach(testo);
+  }
+  new MutationObserver(function (m) {
+    m.forEach(function (r) {
+      if (r.type === "characterData") testo(r.target);
+      else r.addedNodes.forEach(scorri);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  var scrivi = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (t) {
+    var a = Array.prototype.slice.call(arguments);
+    a[0] = cambia(String(t));
+    return scrivi.apply(this, a);
+  };
+})();

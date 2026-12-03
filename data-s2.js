@@ -69,26 +69,24 @@ window.APEX_S2 = {
   regolamento: [
     { titolo: "Formato", righe: [
       "Il campionato si corre su 6 Gran Premi.",
-      "Ogni GP ha 3 giri di prove libere e 7 giri di gara. DRS (1.5sec e usura gomme attive)"
+      "Ogni GP ha 3 giri di prove libere e 7 giri di gara. DRS (1.5sec) e usura gomme attive"
     ]},
     { titolo: "Griglia di partenza", righe: [
-      "La griglia è inversa rispetto all'ordine di arrivo del GP precedente: chi arriva ultimo parte in pole.",
-      "Chi non partecipa a un GP parte ultimo nel GP successivo."
+      "tba"
     ]},
     { titolo: "Formazione delle squadre", righe: [
-      "Le squadre sono nate dalle qualifiche mondiali, disputate prima dell'inizio del campionato.",
-      "Il primo classificato ha fatto coppia con l'ultimo, il secondo con il penultimo e così via."
+      "Le squadre sono nate dal libero mercato.",
     ]},
     { titolo: "Punti", punti: true, righe: [
       "Vanno a punti i primi 8 classificati."
     ]},
     { titolo: "Classifica piloti", righe: [
-      "Nel punteggio finale si tengono gli 8 migliori risultati di ogni pilota, così le assenze non pesano.",
+      "Nel punteggio finale si sommani i risultati di ogni pilota, assenze non comprese",
       "A parità di punti vale il maggior numero di vittorie, poi di secondi posti e così via."
     ]},
     { titolo: "Classifica costruttori", righe: [
       "Ogni squadra ha due piloti: il punteggio di squadra di un GP è la somma dei loro punti.",
-      "Si tengono i migliori 8 punteggi di squadra."
+       "A parità di punti vale il maggior numero di vittorie, poi di secondi posti e così via."
     ]}
   ]
 };

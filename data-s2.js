@@ -29,7 +29,7 @@ window.APEX_S2 = {
   /* Squadre: { id: "sigla-breve", nome: "Nome", sigla: "NN", colore: "#rrggbb", logo: "s2/logos/nome.png" } */
   squadre: [
     { id: "nj",     nome: "NJ Racing",            sigla: "NJ", colore: "#2f7bff", logo: "logos/nj-racing.png" },
-    { id: "mdr",    nome: "Moka Drink Racing",    sigla: "MR", colore: "#ffc61a", logo: "s2/logos/mokadrink-racing.png" },
+    { id: "mdr",    nome: "Moka Drink Racing",    sigla: "MR", colore: "#744700", logo: "s2/logos/mokadrink-racing.png" },
     { id: "bt",    nome: "Battle Titans",         sigla: "BT", colore: "#ff3d3d", logo: "s2/logos/battle_titans.png" },
     { id: "eagle",  nome: "Italia Eagle",        sigla: "IE", colore: "#25c46a", logo: "logos/italia-eagle.png" },
      { id: "lion",   nome: "Royal Lion",     sigla: "RL", colore: "#ffc61a", logo: "logos/royal-lion.png" },

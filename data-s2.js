@@ -32,15 +32,15 @@ window.APEX_S2 = {
     { id: "mdr",    nome: "Moka Drink Racing",    sigla: "MR", colore: "#ffc61a", logo: "s2/logos/mokadrink-racing.png" },
     { id: "bt",    nome: "Battle Titans",         sigla: "BT", colore: "#ff3d3d", logo: "s2/logos/battle_titans.png" },
     { id: "eagle",  nome: "Italia Eagle",        sigla: "IE", colore: "#25c46a", logo: "logos/italia-eagle.png" },
-    { id: "tba3",    nome: "tba3",                sigla: "T3", colore: "#c4257f", logo: "" }
+     { id: "lion",   nome: "Royal Lion",     sigla: "RL", colore: "#ffc61a", logo: "logos/royal-lion.png" },
   ],
 
   /* Piloti: { nick: "Nickname", squadra: "id-della-squadra" } */
   piloti: [ 
     { nick: "Nihholo",       squadra: "nj" },
     { nick: "Jarjtodt81",    squadra: "nj" },
-    { nick: "Risorto",       squadra: "da assegnare" },
-    { nick: "Giusmacher22",   squadra: "da assegnare" },
+    { nick: "Risorto",       squadra: "lion" },
+    { nick: "Giusmacher22",   squadra: "lion" },
     { nick: "RobstregMN",    squadra: "mdr" },
     { nick: "BatSciscio1",   squadra: "bt" },
     { nick: "SaettaMcFabri", squadra: "eagle" },

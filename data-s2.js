@@ -58,8 +58,10 @@ window.APEX_S2 = {
     { n: 6,  nome: "GP 6",  circuito: "", data: "" },
   ],
 
-  qualifiche: { circuito: "", data: "", nota: "", risultati: [] },
-  giornale: [],
+  /* qualifiche: { circuito: "", data: "", nota: "", risultati: [] }, */
+  giornale: [
+     { n: 1, data: "2026-12-04, titolo: "Rivoluzione?" },
+  ],
   commenti: { url: "" },
   musica: { file: "musica/s2song.mp3", titolo: "The Chemical Brothers-Hey Boy Hey Girl" },
   pronostici: {},

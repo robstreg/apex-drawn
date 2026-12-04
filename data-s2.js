@@ -58,7 +58,7 @@ window.APEX_S2 = {
     { n: 6,  nome: "GP 6",  circuito: "", data: "" },
   ],
 
-  /* qualifiche: { circuito: "", data: "", nota: "", risultati: [] }, */
+ qualifiche: { circuito: "", data: "", nota: "", risultati: [] },
   giornale: [
      { n: 1, data: "2026-12-04, titolo: "Rivoluzione?" },
   ],

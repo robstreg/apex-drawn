@@ -59,8 +59,9 @@ window.APEX_S2 = {
   ],
 
  qualifiche: { circuito: "", data: "", nota: "", risultati: [] },
-  giornale: [
-     { n: 1, data: "2026-12-04, titolo: "Rivoluzione?" },
+   giornale: [
+     { n: 1, data: "2026-12-04", titolo: "La grande rivoluzione" },
+    // { n: 1, data: "2026-11-02", titolo: "Il grande inizio" },
   ],
   commenti: { url: "" },
   musica: { file: "musica/s2song.mp3", titolo: "The Chemical Brothers-Hey Boy Hey Girl" },

@@ -1185,7 +1185,7 @@ document.addEventListener('input', e => {
 const NAV_FULL = [['home', 'Home'], ['driver-standings', 'Driver Standings'], ['constructor-standings', 'Constructor Standings'], ['teams', 'Teams'], ['qualifiche', 'Qualifiche'],
   ['race-results', 'Race Results'], ['statistics', 'Statistics'], ['quote', 'Quote'], ['calendar', 'Calendar'], ['giornale', 'Giornale'], ['regolamento', 'Regolamento'], ['albo', "Albo d'oro"]];
 const NAVALL = NAV_FULL.map(n => [n[0], L(n[1])]);
-const NAV = NAVALL.filter(n => (!TEASER || n[0] === 'home') && !(SEAS.length > 1 && n[0] === 'albo') && !(n[0] === 'quote' && !qOn()));
+const NAV = NAVALL.filter(n => (!TEASER || n[0] === 'home') && !(SEAS.length > 1 && n[0] === 'albo') && !(n[0] === 'quote' && !qOn()) && !(n[0] === 'qualifiche' && CUR.id === 2));
 if (SEAS.length > 1) {
   const row = document.createElement('div'); row.className = 'brandrow';
   const br = $('.brand'); br.parentNode.insertBefore(row, br); row.appendChild(br);

@@ -36,7 +36,7 @@ window.NICK_NUOVI = { 2: { "BatSciscio1": "ayrtonshish" } };
 (function () {
   var s = Number(new URLSearchParams(location.search).get("s")) || window.STAGIONE_CORRENTE;
   var mappa = window.NICK_NUOVI[s];
-  if (!mappa) return;
+  if (!mappa || location.pathname.indexOf("aggiungi-gp") >= 0) return;
   function cambia(t) {
     for (var k in mappa) t = t.split(k).join(mappa[k]);
     return t;

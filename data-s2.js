@@ -25,6 +25,7 @@ window.APEX_S2 = {
   giriGara: 7,
  punti: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
   validi: 6,
+   grigliaDaQualifica: true,
 
   /* Squadre: { id: "sigla-breve", nome: "Nome", sigla: "NN", colore: "#rrggbb", logo: "s2/logos/nome.png" } */
   squadre: [
@@ -75,7 +76,8 @@ window.APEX_S2 = {
       "Ogni GP ha 3 giri di qualifiche e 7 giri di gara. DRS (1.5sec) e usura gomme attive"
     ]},
     { titolo: "Griglia di partenza", righe: [
-      "tba"
+      "La griglia è decisa dal miglior tempo nei 3 giri di qualifica, disputati subito prima della gara.",
+      "Chi non fa segnare un tempo parte in fondo.""
     ]},
     { titolo: "Formazione delle squadre", righe: [
       "Le squadre sono nate dal libero mercato.",
@@ -84,7 +86,7 @@ window.APEX_S2 = {
       "Vanno a punti tutti i primi 10 classificati."
     ]},
     { titolo: "Classifica piloti", righe: [
-      "Nel punteggio finale si sommani i risultati di ogni pilota, assenze non comprese",
+      "Nel punteggio finale si sommano i risultati di tutti i 6 GP, senza scarti.",e",
       "A parità di punti vale il maggior numero di vittorie, poi di secondi posti e così via."
     ]},
     { titolo: "Classifica costruttori", righe: [

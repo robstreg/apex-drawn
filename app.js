@@ -1194,7 +1194,8 @@ if (SEAS.length > 1) {
   row.appendChild(sn);
 }
 $('#nav').innerHTML = NAV.map(n => '<a href="#/' + n[0] + '" data-p="' + n[0] + '">' + n[1] + '</a>').join('');
-$('#foot').textContent = TEASER ? CUR.nome + ': stay tuned.' : (CUR.nome + '. ') + (S.played ? 'Dati aggiornati dopo il GP ' + S.lastRound + '. Le classifiche si calcolano in automatico dai risultati.' : 'Nessun GP ancora disputato.');
+if (CUR.id === 2) $('#nav').insertAdjacentHTML('beforeend', '<a href="mondiale.html?s=2">Quote mondiale</a>');
+ $('#foot').textContent = TEASER ? CUR.nome + ': stay tuned.' : (CUR.nome + '. ') + (S.played ? 'Dati aggiornati dopo il GP ' + S.lastRound + '. Le classifiche si calcolano in automatico dai risultati.' : 'Nessun GP ancora disputato.');
 $('#foot').textContent += ' Versione del sito: ' + VERSION + '.';
 let first = true;
 function render() {

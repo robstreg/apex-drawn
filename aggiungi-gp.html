@@ -63,6 +63,12 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
     <textarea id="raw" spellcheck="false" placeholder="Nihholo	05:24,508&#10;Risorto	+10,955&#10;RobstregMN	+12,784"></textarea>
     <p class="note">Il primo ha il tempo totale di gara, gli altri il distacco. Per un ritiro scrivi <code>DNF</code> al posto del tempo. Chi non ha corso non va scritto.</p>
 
+    <div id="gbox" hidden>
+      <label for="gr">Griglia di partenza (ordine delle qualifiche)</label>
+      <textarea id="gr" spellcheck="false" placeholder="Risorto&#10;Nihholo&#10;Titanos"></textarea>
+      <p class="note">Un pilota per riga, dalla pole all'ultimo. Il tempo dopo il nickname, se lo scrivi, viene ignorato: conta l'ordine delle righe.</p>
+    </div>
+
     <div id="msgs" aria-live="polite" style="margin-top:14px"></div>
     <pre class="out" id="out" aria-label="Blocco da incollare in data.js">Qui comparirà il blocco.</pre>
     <button class="btn" id="copy" disabled>Copia blocco</button>
@@ -93,12 +99,19 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
 (function () {
   const D = window[((window.STAGIONI || []).find(s => String(s.id) === new URLSearchParams(location.search).get('s')) || (window.STAGIONI || []).find(s => s.id === window.STAGIONE_CORRENTE) || { dati: 'APEX' }).dati || 'APEX'], $ = s => document.querySelector(s);
   const nicks = D.piloti.map(p => p.nick);
+  const FILE = D === window.APEX_S2 ? 'data-s2.js' : 'data.js';
+  $('#gbox').hidden = !D.grigliaDaQualifica;
+  document.querySelectorAll('.lede code, .steps code').forEach(c => { if (c.textContent === 'data.js') c.textContent = FILE; });
+  $('#copied').textContent = 'Copiato. Ora incollalo in ' + FILE + '.';
   const done = Object.keys(D.risultati).map(Number);
   $('#n').value = (done.length ? Math.max.apply(null, done) : 0) + 1;
   nicks.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k; $('#fp').appendChild(o); const o2 = o.cloneNode(true); $('#pp').appendChild(o2); });
 
+  /* accetta anche i nomi nuovi (stagioni.js) ma scrive sempre il nick fisso */
+  const NUOVI = (window.NICK_NUOVI || {})[D === window.APEX_S2 ? 2 : 1] || {};
+  const fisso = s => Object.keys(NUOVI).find(k => NUOVI[k].toLowerCase() === s.toLowerCase()) || s;
   function findNick(raw) {
-    const l = raw.toLowerCase();
+    const l = fisso(raw).toLowerCase();
     let m = D.piloti.find(p => p.nick.toLowerCase() === l);
     if (m) return m.nick;
     const near = D.piloti.filter(p => p.nick.toLowerCase().includes(l) || l.includes(p.nick.toLowerCase()));
@@ -124,17 +137,33 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
       if (i > 0 && !t.startsWith('+') && !t.includes(':')) t = '+' + t;
       rows.push([nick, t]);
     });
+    const griglia = [];
+    if (D.grigliaDaQualifica) {
+      $('#gr').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean).forEach((line, i) => {
+        const raw = line.replace(/^\d+\s*[.)°-]?\s+/, '').split(/\s+/)[0], k = findNick(raw);
+        if (!k) { msgs.push(['err', 'Griglia, riga ' + (i + 1) + ': "' + raw + '" non è un pilota dell\'elenco.']); err = true; return; }
+        if (k !== raw) msgs.push(['info', 'Griglia, riga ' + (i + 1) + ': "' + raw + '" corretto in ' + k + '.']);
+        if (griglia.includes(k)) { msgs.push(['err', 'Griglia: ' + k + ' compare due volte.']); err = true; return; }
+        griglia.push(k);
+      });
+      if (rows.length && !griglia.length) msgs.push(['info', 'Griglia vuota: il GP sarà senza pole automatica e senza posizioni guadagnate.']);
+      const senza = griglia.length ? Array.from(seen).filter(k => !griglia.includes(k)) : [];
+      if (senza.length) msgs.push(['info', 'In arrivo ma non in griglia: ' + senza.join(', ') + '.']);
+      const fuori = rows.length ? griglia.filter(k => !seen.has(k)) : [];
+      if (fuori.length) msgs.push(['err', 'In griglia ma non in arrivo: ' + fuori.join(', ') + '. Se si sono ritirati, aggiungili in fondo con DNF.']), err = true;
+    }
     const n = +$('#n').value;
     if (!n) { msgs.push(['err', 'Scrivi il numero del GP.']); err = true; }
     if (n > (D.gare || 10)) { msgs.push(['err', 'Il campionato ha ' + (D.gare || 10) + ' GP.']); err = true; }
-    if (done.includes(n)) msgs.push(['err', 'Il GP ' + n + ' è già presente in data.js: se lo incolli avrai due blocchi con lo stesso numero.']), err = true;
+    if (done.includes(n)) msgs.push(['err', 'Il GP ' + n + ' è già presente in ' + FILE + ': se lo incolli avrai due blocchi con lo stesso numero.']), err = true;
     if (rows.length && rows.length < 2) { msgs.push(['info', 'Per ora un solo pilota.']); }
     const absent = nicks.filter(k => !seen.has(k));
     if (rows.length && absent.length) msgs.push(['info', 'Assenti (0 punti): ' + absent.join(', ') + '.']);
     if (rows.length && !err) msgs.push(['ok', rows.length + ' piloti, tutto in regola.']);
     const ft = $('#ft').value.trim(), fp = $('#fp').value;
     const pole = $('#pp').value, fl = fp ? '{ pilota: "' + fp + '", tempo: "' + ft.replace(/"/g, '') + '" }' : 'null';
-    const text = rows.length ? '    ' + n + ': {\n      giroVeloce: ' + fl + ',\n      pole: "' + pole + '",\n      arrivo: [\n' +
+    const gline = griglia.length ? '      griglia: [' + griglia.map(k => JSON.stringify(k)).join(', ') + '],\n' : '';
+    const text = rows.length ? '    ' + n + ': {\n' + gline + '      giroVeloce: ' + fl + ',\n      pole: "' + pole + '",\n      arrivo: [\n' +
       rows.map((r, i) => '        [' + r.map(x => JSON.stringify(x)).join(', ') + ']' + (i < rows.length - 1 ? ',' : '')).join('\n') + '\n      ]\n    },' : '';
     $('#msgs').innerHTML = msgs.map(m => '<p class="msg ' + m[0] + '">' + m[1].replace(/</g, '&lt;') + '</p>').join('');
     $('#out').textContent = text || 'Qui comparirà il blocco.';
@@ -162,6 +191,7 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
     return m[a.length][b.length];
   }
   function matchNick(raw) {
+    raw = fisso(raw);
     const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, '');
     const l = norm(raw); if (!l) return null;
     const ex = nicks.find(k => norm(k) === l); if (ex) return ex;

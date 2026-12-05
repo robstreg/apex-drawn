@@ -72,7 +72,7 @@ window.APEX_S2 = {
   regolamento: [
     { titolo: "Formato", righe: [
       "Il campionato si corre su 6 Gran Premi.",
-      "Ogni GP ha 3 giri di prove libere e 7 giri di gara. DRS (1.5sec) e usura gomme attive"
+      "Ogni GP ha 3 giri di qualifiche e 7 giri di gara. DRS (1.5sec) e usura gomme attive"
     ]},
     { titolo: "Griglia di partenza", righe: [
       "tba"
@@ -81,7 +81,7 @@ window.APEX_S2 = {
       "Le squadre sono nate dal libero mercato.",
     ]},
     { titolo: "Punti", punti: true, righe: [
-      "Vanno a punti i primi 8 classificati."
+      "Vanno a punti tutti i primi 10 classificati."
     ]},
     { titolo: "Classifica piloti", righe: [
       "Nel punteggio finale si sommani i risultati di ogni pilota, assenze non comprese",

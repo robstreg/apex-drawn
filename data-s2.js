@@ -66,14 +66,14 @@ window.APEX_S2 = {
   ],
   commenti: { url: "" },
   musica: { file: "musica/s2song.mp3", titolo: "The Chemical Brothers-Hey Boy Hey Girl" },
-  pronostici: {},
+  /* QUOTE (gettoni virtuali). storico: usa anche i tempi della stagione 1.      stima: per chi non ha tempi, distacco medio in % dal vincitore (0 = come il vincitore). */   quote: { attiva: true, gp: 0, chiusura: "", tempoVincitore: 0, margine: 30, minLegs: 3, maxLegs: 5, maxGiocate: 1, quotaMax: 25, stakeMax: 10, vincitaMax: 250, stakeDef: 10,     storico: "APEX", storicoGiri: 5, stima: { "Franmura": 6, "Titanos": 6 } },
   risultati: {},
   penalita: [],
 
   regolamento: [
     { titolo: "Formato", righe: [
       "Il campionato si corre su 6 Gran Premi.",
-      "Ogni GP ha 3 giri di qualifiche e 7 giri di gara. DRS (1.5sec) e usura gomme attive"
+          "Ogni GP ha 3 giri di qualifica e 7 giri di gara. DRS attivo dal 1° giro con distacco entro 1,5 s; usura gomme attiva; pit stop non obbligatorio."
     ]},
     { titolo: "Griglia di partenza", righe: [
       "La griglia è decisa dal miglior tempo nei 3 giri di qualifica, disputati subito prima della gara.",

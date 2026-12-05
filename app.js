@@ -687,7 +687,7 @@ pages.driver = function (sel) {
   const nick = decodeURIComponent(sel || ''), d = S.drivers.find(x => x.nick === nick);
   if (!d) return head('Pilota non trovato') + '<p class="empty">Non trovo questo pilota. <a href="#/driver-standings">Torna alla classifica</a>.</p>';
   const t = team(d.squadra), c = t.colore, tm = S.teams.find(x => x.id === d.squadra);
-  const av = imgTag(cands(BASE + 'piloti/' + nick.toLowerCase()), nick, 'avatar');
+  const av = imgTag(cands(BASE + 'piloti/' + nick.toLowerCase()).concat(BASE ? cands('piloti/' + nick.toLowerCase()) : []), nick, 'avatar');
   const stat = (k, v) => '<div class="rec" style="--c:' + c + '"><span>' + k + '</span><b>' + v + '</b></div>';
   const dec = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
   const hero = '<div class="dhero" style="--c:' + c + '"><div class="dav">' + av + '</div><div><h1 class="h1" style="margin:0">' + esc(nick) + '</h1>' +

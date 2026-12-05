@@ -57,7 +57,7 @@ function compute() {
     if (new Set(order).size !== order.length) warns.push('GP ' + n + ': un pilota compare due volte nell\'arrivo.');
     if (!String(r.arrivo[0][1] || '').trim()) warns.push('GP ' + n + ': il vincitore deve avere il tempo di gara totale.');
     order.forEach(k => { if (!drv(k)) warns.push('GP ' + n + ': il pilota "' + k + '" non esiste nell\'elenco piloti (controlla il nickname).'); });
-    const grid = prev ? reverseGrid(prev).filter(k => order.includes(k)) : null;
+    const grid = D.grigliaDaQualifica ? (r.griglia ? r.griglia.filter(k => order.includes(k)) : null) : (prev ? reverseGrid(prev).filter(k => order.includes(k)) : null);
     const winT = parseT(r.arrivo[0][1]);
     const rows = r.arrivo.map((e, i) => {
       const dnf = e[2] === 'DNF';
@@ -68,7 +68,7 @@ function compute() {
       else { abs = parseT(raw); gap = abs != null && winT != null ? abs - winT : null; }
       return { nick: e[0], pos: i + 1, time: raw, dnf, gap, abs,
         pts: (!dnf && i < D.punti.length) ? D.punti[i] : 0,
-        gridPos: grid ? grid.indexOf(e[0]) + 1 : null };
+        gridPos: grid && grid.includes(e[0]) ? grid.indexOf(e[0]) + 1 : null };
     });
     races[n] = { n, meta: D.calendario.find(c => c.n === n) || { n, nome: 'GP ' + n },
       rows, grid, pole: r.pole || (grid ? grid[0] : null), fl: r.giroVeloce || null };
@@ -342,7 +342,7 @@ pages.home = function () {
   const nextName = S.nextRound ? (D.calendario.find(c => c.n === S.nextRound) || {}).nome || 'GP ' + S.nextRound : '';
   const grid = '<section class="panel"><h2 class="h2">' + (S.nextRound ? 'Griglia ' + esc(nextName) : 'Griglia') + '</h2>' +
     (S.nextGrid ? gridList(S.nextGrid) + '<p class="note">' + (S.played ? 'Inversa rispetto all\'arrivo del GP precedente' : 'Inversa rispetto alle qualifiche mondiale') + ': l\'ultimo parte in pole.</p>' :
-      '<p class="empty">' + (S.nextRound ? 'La griglia del primo GP viene decisa prima della gara.' : 'Campionato concluso.') + '</p>') + '</section>';
+      '<p class="empty">' + (S.nextRound ? (D.grigliaDaQualifica ? 'La griglia viene decisa dalle qualifiche, subito prima della gara.' : 'La griglia del primo GP viene decisa prima della gara.') : 'Campionato concluso.') + '</p>') + '</section>';
  
   return '<div class="home">' + warnBox() + '<div class="hero">' + hero + tower + '</div>' + pBanner() + (S.played ? '<div class="sec">' + titleCard() + '</div>' : '') + '<div class="grid3 sec">' + last + cons + grid + '</div></div>';
 };

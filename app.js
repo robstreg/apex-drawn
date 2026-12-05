@@ -1004,18 +1004,18 @@ function qModel() {
   if (QM && QKey === key) return QM;
   QKey = key; QM = null;
   const names = D.piloti.map(p => p.nick), nD = names.length;
-  if (!S.rounds.length || nD < 2) return null;
+  const prima = D.quote && D.quote.storico ? window[D.quote.storico] : null;   const gare = (prima ? Object.keys(prima.risultati).map(Number).sort((a, b) => a - b).map(n => ({ arr: prima.risultati[n].arrivo, k: (D.giriGara || 1) / (+QC().storicoGiri || D.giriGara || 1) })) : [])     .concat(S.rounds.map(n => ({ arr: D.risultati[n].arrivo, k: 1 })));   if (!gare.length || nD < 2) return null;
   const W = [1, 1.3, 1.6, 2.0], hist = {}, winT = [];
   names.forEach(k => hist[k] = []);
-  S.rounds.forEach(n => {
-    const arr = D.risultati[n].arrivo, w = parseT(arr[0][1]); if (!w) return; winT.push(w);
+   gare.forEach(g => {
+    const arr = g.arr, w = parseT(arr[0][1]); if (!w) return; winT.push(w * g.k);
     arr.forEach((e, i) => { if (!hist[e[0]]) return; const t = i === 0 ? 0 : parseT(e[1]); if (t != null) hist[e[0]].push(i === 0 ? 0 : t / w * 100); });
   });
   const pace = {}, res = [];
   names.forEach(k => { const v = hist[k].slice(-4); if (!v.length) return; const w = W.slice(-v.length); pace[k] = v.reduce((s, x, i) => s + x * w[i], 0) / w.reduce((a, b) => a + b, 0); v.forEach(x => res.push(x - pace[k])); });
   const known = Object.values(pace); if (!known.length) return null;
   const worst = Math.max.apply(null, known);
-  names.forEach(k => { if (pace[k] == null) pace[k] = worst + 1.5; });
+  names.forEach(k => { if (pace[k] == null) { const st = (QC().stima || {})[k]; pace[k] = st != null ? +st : worst + 1.5; } });
   const sd = Math.max(1.2, Math.sqrt(res.reduce((s, x) => s + x * x, 0) / (res.length || 1)));
   const tRef = +QC().tempoVincitore || (winT.reduce((a, b) => a + b, 0) / (winT.length || 1)) || 400;
   let seed = (20261110 + gp * 7919) >>> 0;

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Mondiale - Apex Drawn</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tema-s2.css">
+<style>
+.mk{margin-top:26px}
+.tw table{width:100%}
+.qb2{font:700 18px var(--fd);background:var(--p2);color:var(--tx);border:1px solid var(--line);padding:8px 4px;width:100%;min-width:52px;cursor:pointer}
+.qb2.on{background:var(--tx);color:var(--dark)}
+.qb2:disabled{opacity:.4;cursor:default}
+.sl{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sl button{background:none;border:0;color:var(--tx);font-size:20px;cursor:pointer}
+.fi{width:100%;box-sizing:border-box;background:var(--p2);color:var(--tx);border:1px solid var(--line);padding:11px;font:500 16px var(--fb);margin:6px 0 12px}
+.btn2{display:inline-block;font:700 18px var(--fd);text-transform:uppercase;background:var(--tx);color:var(--dark);border:0;padding:12px 22px;cursor:pointer;text-decoration:none;margin:6px 8px 0 0}
+.btn2:disabled{opacity:.4;cursor:default}
+#img img{max-width:100%;margin-top:14px;display:block}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar"><a class="brand" href="index.html?s=2"><b>Apex</b><i>Drawn</i></a><a class="btn2" href="index.html?s=2">Torna al sito</a></div>
+  <div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</header>
+<main class="wrap">
+  <h1 class="h1">Quote Mondiale</h1>
+  <p class="lede">Scommesse sull'intero campionato, da giocare prima del GP 1. Gettoni virtuali, nessun valore reale.</p>
+  <p class="note" id="stato"></p>
+  <div id="mercati"></div>
+  <section class="panel mk"><h2 class="h2">La tua schedina</h2><div id="slip"></div>
+    <label>Puntata (gettoni)</label><input class="fi" id="stake" type="number" min="1">
+    <label>Il tuo nome</label><input class="fi" id="nome" maxlength="30">
+    <p id="tot"></p><button class="btn2" id="vai" type="button">Crea la schedina</button>
+    <div id="img"></div>
+  </section>
+</main>
+<script src="data.js"></script>
+<script src="data-s2.js"></script>
+<script src="stagioni.js"></script>
+<script>
+(function () {
+'use strict';
+document.documentElement.dataset.s = 2;
+const D = window.APEX_S2, OLD = window.APEX, $ = s => document.querySelector(s);
+/* impostazioni: si possono cambiare in data-s2.js con il blocco quoteMondiale: { ... } */
+const C = Object.assign({ chiusura: '', margine: 20, minLegs: 1, maxLegs: 5, quotaMax: 50, stakeMax: 10, vincitaMax: 250 }, D.quoteMondiale || {});
+const Q = D.quote || {};
+const names = D.piloti.map(p => p.nick), nD = names.length, GARE = D.gare || 6;
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = v => v.toFixed(2).replace('.', ',');
+function parseT(s) { const t = String(s || '').trim().replace(/^\+/, '').replace(',', '.'); if (!t) return null; if (t.includes(':')) { const a = t.split(':'); return (+a[0]) * 60 + parseFloat(a[1]); } const v = parseFloat(t); return isNaN(v) ? null : v; }
+
+/* ritmo dei piloti: distacco % dal vincitore negli ultimi 4 GP della stagione 1 */
+const hist = {}; names.forEach(k => hist[k] = []);
+Object.keys(OLD.risultati).map(Number).sort((a, b) => a - b).forEach(n => {
+  const arr = OLD.risultati[n].arrivo, w = parseT(arr[0][1]); if (!w) return;
+  arr.forEach((e, i) => { if (!hist[e[0]] || e[2] === 'DNF') return; const t = i ? parseT(e[1]) : 0; if (t != null) hist[e[0]].push(i ? t / w * 100 : 0); });
+});
+const pace = {}, res = [], W = [1, 1.3, 1.6, 2];
+names.forEach(k => { const v = hist[k].slice(-4); if (!v.length) return; const w = W.slice(-v.length); pace[k] = v.reduce((s, x, i) => s + x * w[i], 0) / w.reduce((a, b) => a + b, 0); v.forEach(x => res.push(x - pace[k])); });
+const worst = Math.max(0, ...Object.values(pace));
+names.forEach(k => { if (pace[k] == null) { const st = (Q.stima || {})[k]; pace[k] = st != null ? +st : worst + 1.5; } });
+const sd = Math.max(1.2, Math.sqrt(res.reduce((s, x) => s + x * x, 0) / (res.length || 1)));
+
+/* simulazione di 20.000 campionati */
+let seed = 20261205;
+const rnd = () => { seed = (seed + 0x6D2B79F5) >>> 0; let t = seed; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-12)) * Math.cos(2 * Math.PI * rnd());
+const N = 20000, teams = D.squadre.filter(t => D.piloti.some(p => p.squadra === t.id));
+const RANK = new Uint8Array(N * nD), WIN = new Uint8Array(N * nD), LAST = new Uint8Array(N * nD), TEAM = new Uint8Array(N);
+for (let s = 0; s < N; s++) {
+  const form = names.map(k => pace[k] + gauss() * 1.0);
+  const pt = new Array(nD).fill(0), key = new Array(nD).fill(0);
+  for (let g = 0; g < GARE; g++) {
+    const sc = form.map(p => p + gauss() * sd + (rnd() < 0.03 ? 100 : 0));
+    const ord = sc.map((_, i) => i).sort((a, b) => sc[a] - sc[b]);
+    ord.forEach((d, r) => { const p = sc[d] > 50 + form[d] ? 0 : (D.punti[r] || 0); pt[d] += p; key[d] += Math.pow(10, Math.max(0, 5 - r)); });
+    WIN[s * nD + ord[0]]++; LAST[s * nD + ord[nD - 1]]++;
+  }
+  const tot = pt.map((p, i) => p * 1e7 + key[i] + rnd());
+  tot.map((_, i) => i).sort((a, b) => tot[b] - tot[a]).forEach((d, r) => RANK[s * nD + d] = r);
+  const tp = teams.map(t => D.piloti.reduce((a, p, i) => a + (p.squadra === t.id ? pt[i] + key[i] / 1e7 : 0), 0) + rnd() / 1e9);
+  TEAM[s] = tp.indexOf(Math.max(...tp));
+}
+
+/* mercati: ogni quota ha un gruppo (per evitare doppioni nella stessa schedina) */
+const legs = {};
+function leg(id, group, label, fn) { let c = 0; for (let s = 0; s < N; s++) if (fn(s)) c++; legs[id] = { id, group, label, fn, p: c / N }; return id; }
+const quota = (p, n) => p < 0.0003 ? null : Math.max(1.05, Math.min(C.quotaMax, Math.round(100 / (p * Math.pow(1 + C.margine / 100, n))) / 100));
+function table(title, note, cols, rows) {
+  return '<section class="mk"><h2 class="h2">' + title + '</h2>' + (note ? '<p class="note">' + note + '</p>' : '') + '<div class="tw"><table><thead><tr><th></th>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>' +
+    rows.map(r => '<tr><td><span class="who">' + esc(r[0]) + '</span></td>' + r[1].map(id => { const q = quota(legs[id].p, 1); return '<td><button type="button" class="qb2" data-id="' + esc(id) + '"' + (q ? '' : ' disabled') + '>' + (q ? fmt(q) : '-') + '</button></td>'; }).join('') + '</tr>').join('') + '</tbody></table></div></section>';
+}
+const at = (a, s, i) => a[s * nD + i];
+let html = table('Classifica finale', '', ['Campione', 'Primi 3', 'Ultimo'], names.map((k, i) => [k, [
+  leg('c' + i, 'c', k + ' campione del mondo', s => at(RANK, s, i) === 0),
+  leg('t' + i, 't' + i, k + ' nei primi 3 del mondiale', s => at(RANK, s, i) < 3),
+  leg('u' + i, 'u', k + ' ultimo nel mondiale', s => at(RANK, s, i) === nD - 1)]]));
+html += table('Numero di vittorie', 'Vittorie nei ' + GARE + ' GP.', ['Nessuna', '1 o più', '2 o più', '3 o più', 'Tutte'], names.map((k, i) => [k,
+  [[0, 'nessuna vittoria'], [1, 'almeno 1 vittoria'], [2, 'almeno 2 vittorie'], [3, 'almeno 3 vittorie'], [GARE, 'vince tutti i GP']].map(x =>
+    leg('w' + x[0] + '_' + i, 'w' + i, k + ': ' + x[1], s => x[0] ? at(WIN, s, i) >= x[0] : at(WIN, s, i) === 0))]));
+html += table('Ultimi posti nei GP', 'Quante volte un pilota arriva ultimo in gara.', ['Mai', '1 o più', '2 o più', '3 o più'], names.map((k, i) => [k,
+  [[0, 'mai ultimo in un GP'], [1, 'ultimo almeno 1 volta'], [2, 'ultimo almeno 2 volte'], [3, 'ultimo almeno 3 volte']].map(x =>
+    leg('l' + x[0] + '_' + i, 'l' + i, k + ': ' + x[1], s => x[0] ? at(LAST, s, i) >= x[0] : at(LAST, s, i) === 0))]));
+html += table('Mondiale costruttori', '', ['Campione'], teams.map((t, j) => [t.nome, [leg('s' + j, 's', t.nome + ' campione costruttori', s => TEAM[s] === j)]]));
+$('#mercati').innerHTML = html;
+
+const closed = Object.keys(D.risultati).length > 0 || (!!C.chiusura && Date.now() >= Date.parse(C.chiusura.replace(' ', 'T')));
+$('#stato').textContent = closed ? 'Giocate chiuse: il mondiale è iniziato.' : (C.chiusura ? 'Si gioca fino al ' + C.chiusura + '.' : 'Si gioca fino all\'inserimento del GP 1.') + ' Da ' + C.minLegs + ' a ' + C.maxLegs + ' condizioni: si vince solo se si avverano tutte.';
+let sel = [];
+$('#stake').value = C.stakeMax; $('#stake').max = C.stakeMax;
+function combo() {
+  if (!sel.length) return null;
+  const f = sel.map(i => legs[i].fn); let c = 0;
+  for (let s = 0; s < N; s++) if (f.every(x => x(s))) c++;
+  const p = c / N, q = quota(p, sel.length);
+  let bad = '';
+  if (!q) bad = 'Queste condizioni non possono avverarsi insieme (o quasi).';
+  else if (sel.length > 1 && sel.some((_, k) => { const g = sel.filter((__, j) => j !== k).map(i => legs[i].fn); let n = 0; for (let s = 0; s < N; s++) if (g.every(x => x(s))) n++; return n === c; })) bad = 'Una condizione è già compresa nelle altre: toglila.';
+  else if (sel.length < C.minLegs) bad = 'Servono almeno ' + C.minLegs + ' condizioni.';
+  const st = Math.max(0, Math.min(C.stakeMax, +$('#stake').value || 0));
+  return { q, bad, st, win: q ? Math.min(C.vincitaMax || 1e9, Math.round(q * st * 100) / 100) : 0 };
+}
+function render() {
+  document.querySelectorAll('.qb2').forEach(b => { b.classList.toggle('on', sel.includes(b.dataset.id)); if (closed) b.disabled = true; });
+  $('#slip').innerHTML = sel.length ? sel.map(i => '<div class="sl"><span>' + esc(legs[i].label) + '</span><button type="button" data-x="' + i + '" aria-label="Togli">×</button></div>').join('') : '<p class="muted">Tocca le quote per aggiungerle.</p>';
+  const c = combo();
+  $('#tot').textContent = !c ? '' : c.bad ? c.bad : 'Quota ' + fmt(c.q) + ' · Puntata ' + c.st + ' · Vincita possibile ' + fmt(c.win);
+  $('#vai').disabled = closed || !c || !!c.bad || !c.st || $('#nome').value.trim().length < 2;
+  $('#img').innerHTML = '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.qb2'), x = e.target.closest('[data-x]');
+  if (x) sel = sel.filter(i => i !== x.dataset.x);
+  else if (b) {
+    const id = b.dataset.id;
+    if (sel.includes(id)) sel = sel.filter(i => i !== id);
+    else { sel = sel.filter(i => legs[i].group !== legs[id].group); if (sel.length >= C.maxLegs) return alert('Massimo ' + C.maxLegs + ' condizioni.'); sel.push(id); }
+  } else return;
+  render();
+});
+['#stake', '#nome'].forEach(s => $(s).addEventListener('input', render));
+$('#vai').addEventListener('click', async () => {
+  const c = combo(), nome = $('#nome').value.trim();
+  try { await document.fonts.load('700 40px "Barlow Condensed"'); } catch (e) {}
+  const cv = document.createElement('canvas'), x = cv.getContext('2d'); cv.width = 1080; cv.height = 620 + sel.length * 74;
+  x.fillStyle = '#07050f'; x.fillRect(0, 0, cv.width, cv.height);
+  const t = (s, y, size, col, px) => { x.fillStyle = col; x.font = '700 ' + size + 'px "Barlow Condensed",Arial'; x.fillText(s, px || 60, y, 960); };
+  const id = Date.now().toString(36).toUpperCase().slice(-6);
+  t('SAFE SPORT', 110, 78, '#f4efff'); t('SCHEDINA MONDIALE · ' + (D.sottotitolo || ''), 170, 40, '#ffc61a');
+  t('Giocatore: ' + nome, 225, 34, '#a79fd0'); t(new Date().toLocaleString('it-IT') + '  ·  Codice ' + id, 270, 30, '#a79fd0');
+  let y = 360; sel.forEach(i => { t(legs[i].label, y, 38, '#f4efff'); y += 74; });
+  t('Quota ' + fmt(c.q) + '   Puntata ' + c.st, y + 40, 44, '#f4efff'); t('Vincita possibile ' + fmt(c.win), y + 105, 54, '#25c46a');
+  t('Gettoni virtuali: nessun valore reale.', y + 170, 28, '#a79fd0');
+  const url = cv.toDataURL('image/png'), file = 'schedina-mondiale-' + id + '.png';
+  $('#img').innerHTML = '<img alt="La tua schedina" src="' + url + '"><a class="btn2" download="' + file + '" href="' + url + '">Scarica immagine</a>' + (navigator.share ? '<button class="btn2" type="button" id="share">Condividi</button>' : '');
+  const sh = $('#share');
+  if (sh) sh.addEventListener('click', ev => { ev.stopPropagation(); cv.toBlob(b => { navigator.share({ files: [new File([b], file, { type: 'image/png' })] }).catch(() => {}); }); });
+});
+render();
+})();
+</script>
+</body>
+</html>

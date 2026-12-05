@@ -77,7 +77,7 @@ window.APEX_S2 = {
     ]},
     { titolo: "Griglia di partenza", righe: [
       "La griglia è decisa dal miglior tempo nei 3 giri di qualifica, disputati subito prima della gara.",
-      "Chi non fa segnare un tempo parte in fondo.""
+      "Chi non fa segnare un tempo parte in fondo."
     ]},
     { titolo: "Formazione delle squadre", righe: [
       "Le squadre sono nate dal libero mercato.",
@@ -86,7 +86,7 @@ window.APEX_S2 = {
       "Vanno a punti tutti i primi 10 classificati."
     ]},
     { titolo: "Classifica piloti", righe: [
-      "Nel punteggio finale si sommano i risultati di tutti i 6 GP, senza scarti.",e",
+      "Nel punteggio finale si sommano i risultati di tutti i 6 GP, senza scarti.",
       "A parità di punti vale il maggior numero di vittorie, poi di secondi posti e così via."
     ]},
     { titolo: "Classifica costruttori", righe: [

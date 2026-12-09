@@ -82,7 +82,7 @@ window.APEX_S2 = {
         ["Titanos", "+59,863"],
         ["SaettaMcFabri", "+60,737"],
         ["BatSciscio1", "+61,606"],
-        ["Giusmacher22", "+na"]
+        ["Giusmacher22", "+83,876"]
       ]
     },
   },

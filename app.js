@@ -645,7 +645,7 @@ function seasonSummary(s) {
   finally { D = keepD; TOTAL = keepT; }
 }
 pages.albo = function () {
-  const all = SEAS.map(seasonSummary);
+  const all = SEAS.map(seasonSummary);   /* nell'albo contano tutti i punti di ogni stagione, senza scarti */   all.forEach(x => { if (x.empty || !x.R) return;     const tot = o => o.per.reduce((q, p) => q + p.pts, 0) - (o.penalty || 0);     x.R = Object.assign({}, x.R, {       drivers: x.R.drivers.map(d => Object.assign({}, d, { total: tot(d) })).sort((p, q) => q.total - p.total),       teams: x.R.teams.map(t => Object.assign({}, t, { total: tot(t) })).sort((p, q) => q.total - p.total) }); });
   const cards = all.slice().reverse().map(x => {
     const nm = esc(x.s.nome);
     if (x.empty) return '<article class="alb soon2"><header><h3>' + nm + '</h3><span class="chip">In arrivo</span></header><p class="muted">' + esc(((x.data && x.data.annuncio) || {}).testo || 'Stay tuned') + '</p></article>';
@@ -667,7 +667,7 @@ pages.albo = function () {
   const rows = Object.values(car).sort((a, b) => b.tit - a.tit || b.titT - a.titT || b.w - a.w || b.pt - a.pt);
   const hof = rows.length ? '<h2 class="h2 sec">Classifica di tutti i tempi</h2><div class="tw hof"><table><thead><tr><th>Pilota</th><th>Titoli piloti</th><th>Titoli squadra</th><th>Stagioni</th><th>GP</th><th>Vittorie</th><th>Podi</th><th>Pole</th><th>Giri veloci</th><th class="tot">Punti</th></tr></thead><tbody>' +
     rows.map(c => '<tr><td><span class="who">' + esc(c.nick) + '</span></td><td>' + c.tit + '</td><td>' + c.titT + '</td><td>' + c.st + '</td><td>' + c.gp + '</td><td>' + c.w + '</td><td>' + c.p + '</td><td>' + c.po + '</td><td>' + c.fl + '</td><td class="tot">' + c.pt + '</td></tr>').join('') +
-    '</tbody></table></div><p class="note">I titoli si assegnano a stagione conclusa. Un titolo squadra vale per entrambi i piloti della squadra campione. Punti: somma dei punti validi di ogni stagione.</p>' : '';
+    '</tbody></table></div><p class="note">I titoli si assegnano a stagione conclusa. Un titolo squadra vale per entrambi i piloti della squadra campione. Punti: somma di tutti i punti di ogni stagione, senza scarti.</p>' : '';
     /* classifica di tutti i tempi delle scuderie, per nome */
   const sc = {};
   all.forEach(x => { if (x.empty || !x.R.played) return;

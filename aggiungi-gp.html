@@ -61,11 +61,14 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
     <details id="ocrdbg" hidden><summary class="note" style="cursor:pointer">Testo letto dall'immagine (per controllo)</summary><pre class="out" id="ocrraw"></pre></details>
 
     <label for="raw">Arrivo (una riga per pilota)</label>
+    <button class="btn" id="rst1" type="button" style="margin:0 0 8px;padding:8px 16px;font-size:16px">Rimetti l'elenco dei piloti</button>
     <textarea id="raw" spellcheck="false" placeholder="Nihholo	05:24,508&#10;Risorto	+10,955&#10;RobstregMN	+12,784"></textarea>
+    <p class="note">I piloti sono già in elenco: trascina o riordina le righe e scrivi il tempo dopo il nome (tempo totale il primo, distacco gli altri). Chi non ha corso va cancellato dalla riga.</p>
     <p class="note">Il primo ha il tempo totale di gara, gli altri il distacco. Per un ritiro scrivi <code>DNF</code> al posto del tempo. Chi non ha corso non va scritto.</p>
 
     <div id="gbox" hidden>
       <label for="gr">Griglia di partenza (ordine delle qualifiche)</label>
+      <button class="btn" id="rst2" type="button" style="margin:0 0 8px;padding:8px 16px;font-size:16px">Rimetti l'elenco dei piloti</button>
       <textarea id="gr" spellcheck="false" placeholder="Risorto&#10;Nihholo&#10;Titanos"></textarea>
       <p class="note">Un pilota per riga, dalla pole all'ultimo. Il tempo dopo il nickname, se lo scrivi, viene ignorato: conta l'ordine delle righe.</p>
     </div>
@@ -106,6 +109,12 @@ code{background:var(--p2);padding:1px 6px;font-size:14px}
   $('#copied').textContent = 'Copiato. Ora incollalo in ' + FILE + '.';
   const done = Object.keys(D.risultati).map(Number);
   $('#n').value = (done.length ? Math.max.apply(null, done) : 0) + 1;
+  /* elenco dei piloti già pronto da riordinare (si vede il nome nuovo, se c'è) */
+  const vis = k => (((window.NICK_NUOVI || {})[D === window.APEX_S2 ? 2 : 1]) || {})[k] || k;
+  const listaArrivo = () => nicks.map(k => vis(k) + '\t').join('\n'), listaGriglia = () => nicks.map(vis).join('\n');
+  $('#raw').value = listaArrivo(); $('#gr').value = listaGriglia();
+  $('#rst1').addEventListener('click', () => { $('#raw').value = listaArrivo(); $('#raw').dispatchEvent(new Event('input', { bubbles: true })); });
+  $('#rst2').addEventListener('click', () => { $('#gr').value = listaGriglia(); $('#gr').dispatchEvent(new Event('input', { bubbles: true })); });
   nicks.forEach(k => { const o = document.createElement('option'); o.value = k; o.textContent = k; $('#fp').appendChild(o); const o2 = o.cloneNode(true); $('#pp').appendChild(o2); });
 
   /* accetta anche i nomi nuovi (stagioni.js) ma scrive sempre il nick fisso */

@@ -23,7 +23,7 @@ window.APEX_S2 = {
   gare: 6,
   giriProve: 3,
   giriGara: 7,
- alias: { "IMMENSO": "Titanos" },
+ alias: { "IMMENSO": "Titanos", "FMUR": "Franmura"},
  punti: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
   validi: 6,
    grigliaDaQualifica: true,

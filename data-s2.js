@@ -67,7 +67,25 @@ window.APEX_S2 = {
   commenti: { url: "" },
   musica: { file: "musica/s2song.mp3", titolo: "The Chemical Brothers-Hey Boy Hey Girl" },
   /* QUOTE (gettoni virtuali). storico: usa anche i tempi della stagione 1.      stima: per chi non ha tempi, distacco medio in % dal vincitore (0 = come il vincitore). */   quote: { attiva: true, gp: 0, chiusura: "", tempoVincitore: 0, margine: 30, minLegs: 3, maxLegs: 5, maxGiocate: 1, quotaMax: 25, stakeMax: 10, vincitaMax: 250, stakeDef: 10,     storico: "APEX", storicoGiri: 5, stima: { "Franmura": 6, "Titanos": 6 } },
-  risultati: {},
+  risultati: {
+         1: {
+      griglia: ["Nihholo", "RobstregMN", "Franmura", "Risorto", "Titanos", "BatSciscio1", "Patabomber", "Jarjtodt81", "SaettaMcFabri", "Giusmacher22"],
+      giroVeloce: null,
+      pole: "",
+      arrivo: [
+        ["Nihholo", "8:45,015"],
+        ["RobstregMN", "+18,178"],
+        ["Franmura", "+25,702"],
+        ["Risorto", "+29,922"],
+        ["Patabomber", "+43,262"],
+        ["Jarjtodt81", "+48,696"],
+        ["Titanos", "+59,863"],
+        ["SaettaMcFabri", "+60,737"],
+        ["BatSciscio1", "+61,606"],
+        ["Giusmacher22", "+na"]
+      ]
+    },
+  },
   penalita: [],
 
   regolamento: [

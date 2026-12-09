@@ -78,7 +78,7 @@ function compute() {
   const played = rounds.length;
   const lastRound = played ? rounds[played - 1] : 0;
   const nextRound = lastRound < TOTAL ? lastRound + 1 : null;
-  const nextGrid = (nextRound && prev) ? reverseGrid(prev) : null;
+  const nextGrid = (!D.grigliaDaQualifica && nextRound && prev) ? reverseGrid(prev) : null;
  
   const pen = nick => (D.penalita || []).filter(x => x.pilota === nick).reduce((a, x) => a + (+x.punti || 0), 0);
   const finish = (arr) => arr;

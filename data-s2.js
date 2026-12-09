@@ -51,7 +51,7 @@ window.APEX_S2 = {
           ],
 
   calendario: [
-    { n: 1,  nome: "GP 1",  circuito: "", data: "" },
+    { n: 1,  nome: "GP 1",  circuito: "GP rubato", data: "09-12-2026" },
     { n: 2,  nome: "GP 2",  circuito: "", data: "" },
     { n: 3,  nome: "GP 3",  circuito: "", data: "" },
     { n: 4,  nome: "GP 4",  circuito: "", data: "" },
@@ -71,7 +71,7 @@ window.APEX_S2 = {
          1: {
       griglia: ["Nihholo", "RobstregMN", "Franmura", "Risorto", "Titanos", "BatSciscio1", "Patabomber", "Jarjtodt81", "SaettaMcFabri", "Giusmacher22"],
       giroVeloce: null,
-      pole: "",
+      pole: "Nihholo",
       arrivo: [
         ["Nihholo", "8:45,015"],
         ["RobstregMN", "+18,178"],

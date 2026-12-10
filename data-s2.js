@@ -84,7 +84,7 @@ window.APEX_S2 = {
         ["SaettaMcFabri", "+60,737"],
         ["BatSciscio1", "+61,606"],
         ["Giusmacher22", "+83,876"]
-      ]
+      ],
        2: {
       griglia: ["Nihholo", "RobstregMN", "Titanos", "Jarjtodt81", "BatSciscio1", "Risorto", "SaettaMcFabri", "Franmura", "Patabomber", "Giusmacher22"],
       giroVeloce: null,

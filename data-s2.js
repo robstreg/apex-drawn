@@ -85,6 +85,23 @@ window.APEX_S2 = {
         ["BatSciscio1", "+61,606"],
         ["Giusmacher22", "+83,876"]
       ]
+       2: {
+      griglia: ["Nihholo", "RobstregMN", "Titanos", "Jarjtodt81", "BatSciscio1", "Risorto", "SaettaMcFabri", "Franmura", "Patabomber", "Giusmacher22"],
+      giroVeloce: null,
+      pole: "Nihholo",
+      arrivo: [
+        ["Nihholo", "10:38,034"],
+        ["RobstregMN", "+12,606"],
+        ["Franmura", "+31,298"],
+        ["Risorto", "+33,131"],
+        ["BatSciscio1", "+40,179"],
+        ["Jarjtodt81", "+50,908"],
+        ["Titanos", "+71,615"],
+        ["SaettaMcFabri", "", "DNF"],
+        ["Giusmacher22", "", "DNF"],
+        ["Patabomber", "", "DNF"]
+      ]
+    },
     },
   },
   penalita: [],

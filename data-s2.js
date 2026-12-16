@@ -104,6 +104,21 @@ window.APEX_S2 = {
       ]
    
     },
+         3: {
+      griglia: ["Nihholo", "Jarjtodt81", "Franmura", "Titanos", "Risorto", "BatSciscio1", "RobstregMN", "SaettaMcFabri"],
+      giroVeloce: { pilota: "Nihholo", tempo: "" },
+      pole: "",
+      arrivo: [
+        ["Nihholo", "10:19,347"],
+        ["Risorto", "+20,613"],
+        ["Jarjtodt81", "+32,404"],
+        ["SaettaMcFabri", "+35,364"],
+        ["RobstregMN", "+37,195"],
+        ["Franmura", "+39,729"],
+        ["Titanos", "+50,975"],
+        ["BatSciscio1", "+58,301"]
+      ]
+    },
   },
   penalita: [],
 

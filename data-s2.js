@@ -134,6 +134,21 @@ window.APEX_S2 = {
         ["Patabomber", "+101"]
       ]
     },
+         5: {
+      griglia: ["Nihholo", "Jarjtodt81", "Risorto", "RobstregMN", "BatSciscio1", "Franmura", "Titanos", "Patabomber"],
+      giroVeloce: { pilota: "RobstregMN", tempo: "1:37.974" },
+      pole: "Nihholo",
+      arrivo: [
+        ["Nihholo", "10:09,777"],
+        ["Risorto", "+6,429"],
+        ["RobstregMN", "+7,223"],
+        ["Jarjtodt81", "+37,736"],
+        ["BatSciscio1", "+39,214"],
+        ["Franmura", "+43,353"],
+        ["Titanos", "+60,828"],
+        ["Patabomber", "+70,187"]
+      ]
+    },
   },
   penalita: [],
 

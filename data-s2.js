@@ -63,6 +63,7 @@ window.APEX_S2 = {
  /* qualifiche: { circuito: "", data: "", nota: "", risultati: [] }, */
    giornale: [
      { n: 1, data: "2026-12-04", titolo: "La grande rivoluzione" },
+      { n: 12, data: "2026-12-23", titolo: "La grande fine?" },
     // { n: 1, data: "2026-11-02", titolo: "Il grande inizio" },
   ],
   commenti: { url: "" },
